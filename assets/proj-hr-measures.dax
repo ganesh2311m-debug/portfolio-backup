@@ -1,0 +1,35 @@
+-- HR Analytics Dashboard — DAX measures
+-- Paste each measure into Power BI Desktop (Modelling > New measure).
+
+Total Employees =
+COUNTROWS(hr_employees)
+
+Employees Left =
+CALCULATE([Total Employees], hr_employees[attrition] = "Yes")
+
+Attrition Rate % =
+DIVIDE([Employees Left], [Total Employees])
+
+Average Monthly Salary =
+AVERAGE(hr_employees[monthly_salary])
+
+Total Monthly Payroll =
+SUM(hr_employees[monthly_salary])
+
+Average Job Satisfaction =
+AVERAGE(hr_employees[job_satisfaction])
+
+Average Years at Company =
+AVERAGE(hr_employees[years_at_company])
+
+Overtime Employees =
+CALCULATE([Total Employees], hr_employees[overtime] = "Yes")
+
+Overtime % =
+DIVIDE([Overtime Employees], [Total Employees])
+
+Average Training Hours =
+AVERAGE(hr_employees[training_hours_last_year])
+
+Female Employees % =
+DIVIDE(CALCULATE([Total Employees], hr_employees[gender] = "Female"), [Total Employees])

@@ -1,0 +1,35 @@
+-- Retail Sales Analysis — DAX measures
+-- Paste each measure into Power BI Desktop (Modelling > New measure).
+
+Total Sales =
+SUM(retail_orders[sales])
+
+Total Profit =
+SUM(retail_orders[profit])
+
+Total Orders =
+COUNTROWS(retail_orders)
+
+Profit Margin % =
+DIVIDE([Total Profit], [Total Sales])
+
+Average Order Value =
+DIVIDE([Total Sales], [Total Orders])
+
+Total Quantity =
+SUM(retail_orders[quantity])
+
+Average Discount % =
+AVERAGE(retail_orders[discount])
+
+Unique Customers =
+DISTINCTCOUNT(retail_orders[customer_id])
+
+Sales LY =
+CALCULATE([Total Sales], SAMEPERIODLASTYEAR('Date'[Date]))
+
+Sales Growth % =
+DIVIDE([Total Sales] - [Sales LY], [Sales LY])
+
+Loss Orders =
+CALCULATE([Total Orders], retail_orders[profit] < 0)

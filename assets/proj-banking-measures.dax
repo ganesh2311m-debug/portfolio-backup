@@ -1,0 +1,38 @@
+-- Banking Customer Analysis — DAX measures
+-- Paste each measure into Power BI Desktop (Modelling > New measure).
+
+Total Customers =
+COUNTROWS(bank_customers)
+
+Churned Customers =
+SUM(bank_customers[churned])
+
+Churn Rate % =
+DIVIDE([Churned Customers], [Total Customers])
+
+Average Balance =
+AVERAGE(bank_customers[account_balance])
+
+Total Balance =
+SUM(bank_customers[account_balance])
+
+Average Credit Score =
+AVERAGE(bank_customers[credit_score])
+
+Average Monthly Income =
+AVERAGE(bank_customers[monthly_income])
+
+Credit Card Holders % =
+DIVIDE(CALCULATE([Total Customers], bank_customers[has_credit_card] = "Yes"), [Total Customers])
+
+Total Transactions =
+COUNTROWS(bank_transactions)
+
+Transaction Value =
+SUM(bank_transactions[amount])
+
+Avg Transaction Amount =
+AVERAGE(bank_transactions[amount])
+
+Transactions per Customer =
+DIVIDE([Total Transactions], [Total Customers])

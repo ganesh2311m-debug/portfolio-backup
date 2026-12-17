@@ -1,0 +1,38 @@
+-- E-Commerce Analytics — DAX measures
+-- Paste each measure into Power BI Desktop (Modelling > New measure).
+
+Total Orders =
+COUNTROWS(ecommerce_orders)
+
+Delivered Orders =
+CALCULATE([Total Orders], ecommerce_orders[order_status] = "Delivered")
+
+Revenue =
+CALCULATE(SUM(ecommerce_orders[revenue]), ecommerce_orders[order_status] = "Delivered")
+
+Profit =
+CALCULATE(SUM(ecommerce_orders[profit]), ecommerce_orders[order_status] = "Delivered")
+
+Profit Margin % =
+DIVIDE([Profit], [Revenue])
+
+Average Order Value =
+DIVIDE([Revenue], [Delivered Orders])
+
+Return Rate % =
+DIVIDE(CALCULATE([Total Orders], ecommerce_orders[order_status] = "Returned"), [Total Orders])
+
+Cancellation Rate % =
+DIVIDE(CALCULATE([Total Orders], ecommerce_orders[order_status] = "Cancelled"), [Total Orders])
+
+Unique Customers =
+DISTINCTCOUNT(ecommerce_orders[customer_id])
+
+Revenue per Customer =
+DIVIDE([Revenue], [Unique Customers])
+
+Revenue LY =
+CALCULATE([Revenue], SAMEPERIODLASTYEAR('Date'[Date]))
+
+Revenue Growth % =
+DIVIDE([Revenue] - [Revenue LY], [Revenue LY])
